@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>🔐 Đăng nhập – Kho Học Liệu Số Lớp 3</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Nunito',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#dbeafe,#e0f2fe,#d1fae5,#fef9c3);overflow:hidden}
+  background:linear-gradient(135deg,#dbeafe,#e0f2fe,#d1fae5,#fef9c3);overflow-x:hidden;overflow-y:auto}
 .bg-shapes{position:fixed;inset:0;z-index:0;overflow:hidden}
 .shape{position:absolute;border-radius:50%;opacity:.12;animation:float 20s ease-in-out infinite}
 .s1{width:300px;height:300px;background:#3b82f6;top:-50px;left:-80px}
@@ -27,7 +27,7 @@ h1{font-family:'Baloo 2',cursive;font-size:1.8em;color:#1e3a6e;margin-bottom:2px
 .form-group{text-align:left;margin-bottom:16px}
 .form-group label{display:block;font-weight:700;font-size:.9em;color:#334155;margin-bottom:5px}
 .form-group input{width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e2e8f0;
-  font-size:1.05em;font-family:'Nunito',sans-serif;font-weight:600;outline:none;transition:.3s;background:#f8fafc}
+  font-size:16px;font-family:'Nunito',sans-serif;font-weight:600;outline:none;transition:.3s;background:#f8fafc}
 .form-group input:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.1)}
 .btn-login{width:100%;padding:15px;border:none;border-radius:14px;
   background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;
@@ -47,7 +47,7 @@ h1{font-family:'Baloo 2',cursive;font-size:1.8em;color:#1e3a6e;margin-bottom:2px
   h1{font-size:1.4em}
   .subtitle{font-size:.8em;margin-bottom:16px}
   .form-group label{font-size:.82em}
-  .form-group input{padding:11px 14px;font-size:.95em;border-radius:10px}
+  .form-group input{padding:11px 14px;font-size:16px;border-radius:10px}
   .btn-login{padding:12px;font-size:1.1em;border-radius:10px}
   .footer{font-size:.7em;margin-top:14px}
 }
@@ -60,19 +60,21 @@ h1{font-family:'Baloo 2',cursive;font-size:1.8em;color:#1e3a6e;margin-bottom:2px
 .logout-btn{position:fixed;bottom:12px;left:12px;z-index:10000;padding:8px 16px;
   background:rgba(255,255,255,.9);border:2px solid #e2e8f0;border-radius:10px;
   font-family:'Nunito',sans-serif;font-size:.8em;font-weight:700;color:#64748b;
-  cursor:pointer;display:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  cursor:pointer;display:none;box-shadow:0 2px 8px rgba(0,0,0,.08);
+  padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .logout-btn.show{display:block}
 .logout-btn:hover{color:#ef4444;border-color:#fca5a5}
 </style>
 </head>
 <body>
 
-<div class="bg-shapes">
+<div class="bg-shapes" style="display:none">
   <div class="shape s1"></div><div class="shape s2"></div>
   <div class="shape s3"></div><div class="shape s4"></div>
 </div>
 
-<div class="login-wrap" id="loginWrap">
+<div class="login-wrap" id="loginWrap" style="display:none">
   <div class="login-card">
     <div class="logo">🎓</div>
     <h1>Kho Học Liệu Số – Lớp 3</h1>
@@ -94,10 +96,10 @@ h1{font-family:'Baloo 2',cursive;font-size:1.8em;color:#1e3a6e;margin-bottom:2px
   </div>
 </div>
 
-<div class="game-container" id="gameContainer">
+<div class="game-container show" id="gameContainer">
   <iframe id="gameFrame"></iframe>
 </div>
-<button class="logout-btn" id="logoutBtn" onclick="doLogout()">🚪 Đăng xuất</button>
+<button class="logout-btn show" id="logoutBtn" onclick="doLogout()">🚪 Đăng xuất</button>
 
 <textarea id="gameHTML" style="display:none">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;vi&quot;&gt;
@@ -147,7 +149,7 @@ body{font-family:&#x27;Nunito&#x27;,sans-serif;background:#e8f4ff;color:#1e293b;
 .cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:22px;margin:0 auto 28px;max-width:1060px}
 @media(max-width:900px){.cards{grid-template-columns:1fr;max-width:460px}}
 @media(max-width:480px){
-.wrap{padding:10px 8px}.hero{padding:18px 8px 16px}.title{font-size:clamp(1.4em,6vw,1.9em)}.sub{font-size:clamp(.85em,2.5vw,1.1em)}.desc{font-size:.82em}.ir{gap:6px;margin:6px auto 16px}.gi{width:48px;height:48px;font-size:1.3em;border-radius:12px}.gi span{font-size:.26em}.cards{gap:12px}.card{padding:14px 12px}.ch{gap:8px}.ci{width:38px;height:38px;font-size:1.1em;border-radius:10px}.ct{font-size:.88em}.cs-t{font-size:.65em}.gc{font-size:.62em;padding:2px 8px}.cd{font-size:.72em}.dt{padding:8px 10px;font-size:.8em}.item{padding:5px 8px}.iname{font-size:.75em}.itopic{font-size:.58em}.in{width:18px;height:18px;font-size:.55em}.ie{font-size:.9em}.ib{font-size:.52em}.pb{padding:10px;font-size:.95em}.footer .ft{font-size:.75em}.badge{font-size:.7em;padding:4px 14px}
+.wrap{padding:10px 8px}.hero{padding:18px 8px 16px}.title{font-size:clamp(1.4em,6vw,1.9em)}.sub{font-size:clamp(.85em,2.5vw,1.1em)}.desc{font-size:.82em}.ir{gap:6px;margin:6px auto 16px}.gi{width:48px;height:48px;font-size:1.3em;border-radius:12px}.gi span{font-size:.26em}.cards{gap:12px}.card{padding:14px 12px}.ch{gap:8px}.ci{width:38px;height:38px;font-size:1.1em;border-radius:10px}.ct{font-size:.88em}.cs-t{font-size:.65em}.gc{font-size:.62em;padding:2px 8px}.cd{font-size:.72em}.dt{padding:8px 10px;font-size:.8em;min-height:44px}.item{padding:8px 8px;min-height:44px}.iname{font-size:.75em}.itopic{font-size:.58em}.in{width:18px;height:18px;font-size:.55em}.ie{font-size:.9em}.ib{font-size:.52em}.pb{padding:10px;font-size:.95em}.footer .ft{font-size:.75em}.badge{font-size:.7em;padding:4px 14px}
 }
 .card{border-radius:22px;padding:22px 18px 18px;position:relative;cursor:default;transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s;overflow:hidden}
 .card:hover{transform:translateY(-6px) scale(1.015)}
@@ -182,7 +184,7 @@ body{font-family:&#x27;Nunito&#x27;,sans-serif;background:#e8f4ff;color:#1e293b;
 .card-race .dt:hover,.card-race .dt.open{border-color:#8b5cf6}
 .ta{font-size:.7em;transition:transform .3s;display:inline-block}
 .dt.open .ta{transform:rotate(180deg)}
-.dl{max-height:0;overflow-y:auto;border:2px solid transparent;border-top:none;border-radius:0 0 12px 12px;background:rgba(255,255,255,.92);transition:max-height .45s cubic-bezier(.4,0,.2,1),border-color .3s,padding .3s;padding:0 2px;position:relative;z-index:1}
+.dl{max-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border:2px solid transparent;border-top:none;border-radius:0 0 12px 12px;background:rgba(255,255,255,.92);transition:max-height .45s cubic-bezier(.4,0,.2,1),border-color .3s,padding .3s;padding:0 2px;position:relative;z-index:1}
 .dl.open{max-height:380px;padding:4px 2px 6px}
 .card-math .dl.open{border-color:#3b82f6}.card-viet .dl.open{border-color:#ef4444}.card-race .dl.open{border-color:#8b5cf6}
 .item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;cursor:pointer;transition:all .2s}
@@ -2076,7 +2078,13 @@ document.getElementById('username').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') document.getElementById('password').focus();
 });
 
-checkSession();
+// MỞ KHOÁ: Tự động vào game không cần đăng nhập
+window.onload = function() {
+  var frame = document.getElementById('gameFrame');
+  var gameHTML = document.getElementById('gameHTML').value;
+  var blob = new Blob([gameHTML], {type: 'text/html'});
+  frame.src = URL.createObjectURL(blob);
+};
 </script>
 </body>
 </html>
